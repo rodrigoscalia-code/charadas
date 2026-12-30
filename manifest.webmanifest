@@ -8,7 +8,7 @@
   "background_color": "#FFFFFF",
   "theme_color": "#FFFFFF",
   "icons": [
-    { "src": "icons/charadas-180.png", "sizes": "180x180", "type": "image/png" },
-    { "src": "icons/charadas-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icons/nome-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icons/nome-512.png", "sizes": "512x512", "type": "image/png" }
   ]
 }
