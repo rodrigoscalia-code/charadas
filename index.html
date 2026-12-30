@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Charadas</title>
+<meta name="theme-color" content="#FAF9F6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Charadas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="home" class="screen">
+  <header>
+    <h1>Charadas</h1>
+    <button id="sound" class="chip"></button>
+  </header>
+  <div id="times" role="group" aria-label="Tempo da rodada"></div>
+  <div id="cards"></div>
+</main>
+
+<section id="stage" hidden>
+  <div id="content">
+    <div id="ready" class="panel">
+      <h2>Coloque o celular na testa</h2>
+      <p>Deitado, com a tela para a sua família.</p>
+      <p class="hint"><b class="up">↑ Para cima</b> acertou<br><b class="down">↓ Para baixo</b> passou</p>
+      <p id="notice" hidden></p>
+      <div class="row">
+        <button id="manual" class="button" hidden>Jogar com botões</button>
+        <button id="cancel" class="button quiet">Voltar</button>
+      </div>
+    </div>
+    <div id="count" class="panel" aria-live="assertive"></div>
+    <div id="play" class="panel">
+      <div id="time"></div>
+      <div id="wordbox"><div id="word"></div></div>
+      <div id="verdict"></div>
+      <div id="answers" class="row">
+        <button id="no" class="button">Passou</button>
+        <button id="yes" class="button">Acertou</button>
+      </div>
+    </div>
+    <div id="paused" class="panel">
+      <h2>Pausado</h2>
+      <p>Ao continuar, vem uma palavra nova.</p>
+      <div class="row">
+        <button id="end" class="button quiet">Encerrar</button>
+        <button id="resume" class="button">Continuar</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main id="result" class="screen" hidden>
+  <p id="deckname"></p>
+  <div id="score"></div>
+  <p id="scorelabel"></p>
+  <ul id="list"></ul>
+  <footer class="row">
+    <button id="home-button" class="button quiet">Categorias</button>
+    <button id="again" class="button">Jogar de novo</button>
+  </footer>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
