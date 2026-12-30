@@ -1,5 +1,5 @@
 // A versão muda junto com os arquivos: rode "npm run version" antes de publicar.
-const CACHE = 'charadas-02667a99f3';
+const CACHE = 'charadas-014dfa9206';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/style.css',

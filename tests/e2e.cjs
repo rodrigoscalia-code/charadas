@@ -114,14 +114,15 @@ const shots = process.env.SHOTS;
     await shot(p, '11-dica-resultado');
   };
 
-  // Início: as 12 categorias aparecem sem rolar, e o som liga e desliga
+  // Início: as 16 categorias aparecem sem rolar nos iPhones maiores, e o tempo fica sempre à vista, e o som liga e desliga
   const inicio = async () => {
     for (const [width, height] of [[390, 844], [375, 667], [430, 932]]) {
       const p = await (await browser.newContext({ viewport: { width, height } })).newPage();
       p.setDefaultTimeout(5000);
       await p.goto(url);
-      assert.equal(await p.locator('.card svg').count(), 12);
-      assert.ok(await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight), `rola em ${width}x${height}`);
+      assert.equal(await p.locator('.card svg').count(), 16);
+      if (height > 800) assert.ok(await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight), `rola em ${width}x${height}`);
+      assert.ok(await p.evaluate(() => document.getElementById('times').getBoundingClientRect().bottom <= innerHeight), 'tempo fora da tela');
       assert.ok(await p.evaluate(() => [...document.querySelectorAll('.card')].every(c => c.scrollWidth <= c.clientWidth && c.scrollHeight <= c.clientHeight)));
       if (width === 375) await shot(p, '9-inicio-pequeno');
       await p.getByRole('button', { name: 'Desligar som' }).click();
@@ -159,7 +160,7 @@ const shots = process.env.SHOTS;
   await off.evaluate(() => new Promise(r => navigator.serviceWorker.controller ? r() : navigator.serviceWorker.addEventListener('controllerchange', r)));
   server.close(); server.closeAllConnections();
   await off.reload();
-  assert.equal(await off.locator('.card').count(), 12);
+  assert.equal(await off.locator('.card').count(), 16);
   await off.locator('.card').last().click();
   await off.getByText('Coloque o celular na testa').waitFor();
   assert.deepEqual(errors, []);
