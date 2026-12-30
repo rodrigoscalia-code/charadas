@@ -1,10 +1,10 @@
 // A versão muda junto com os arquivos: rode "npm run version" antes de publicar.
-const CACHE = 'charadas-ade111b698';
+const CACHE = 'charadas-4504e9964a';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/style.css',
   'js/app.js', 'js/card.js', 'js/deck.js', 'js/icons.js', 'js/round.js', 'js/sound.js', 'js/tilt.js', 'js/words.js',
-  'icons/icon-180.png', 'icons/icon-512.png',
+  'icons/charadas-180.png', 'icons/charadas-512.png',
 ];
 
 self.addEventListener('install', e => e.waitUntil((async () => {
