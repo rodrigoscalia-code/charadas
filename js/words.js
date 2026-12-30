@@ -156,7 +156,7 @@ Tauros, Jolteon, Flareon, Porygon, Aerodactyl, Articuno, Zapdos, Moltres, Dratin
 Cyndaquil, Totodile, Umbreon, Espeon, Lugia, Ho-Oh, Rayquaza, Gardevoir, Greninja, Mimikyu`) },
 
   // "palavra | dica": a dica aparece pequena, para quem está ajudando.
-  { id: 'espiritismo', name: 'Espiritismo', icon: 'bird', words: list(`
+  { id: 'espiritismo', name: 'Espiritismo', icon: 'bird', words: ['Ave, Cristo! | Emmanuel', ...list(`
 O Livro dos Espíritos | Allan Kardec, O Livro dos Médiuns | Allan Kardec, O Evangelho Segundo o Espiritismo | Allan Kardec, O Céu e o Inferno | Allan Kardec, A Gênese | Allan Kardec,
 Obras Póstumas | Allan Kardec, Revista Espírita | Allan Kardec, O que é o Espiritismo | Allan Kardec, Viagem Espírita em 1862 | Allan Kardec, O Espiritismo em sua Expressão Mais Simples | Allan Kardec,
 
@@ -168,6 +168,8 @@ Libertação | André Luiz, Entre a Terra e o Céu | André Luiz, Nos Domínios 
 Mecanismos da Mediunidade | André Luiz, Sexo e Destino | André Luiz, E a Vida Continua... | André Luiz, Agenda Cristã | André Luiz, Conduta Espírita | André Luiz,
 Desobsessão | André Luiz, Sinal Verde | André Luiz, Opinião Espírita | Emmanuel e André Luiz, Estude e Viva | Emmanuel e André Luiz, Sol nas Almas | André Luiz,
 Respostas da Vida | André Luiz, Busca e Acharás | Emmanuel e André Luiz, Endereços da Paz | André Luiz, Apostilas da Vida | André Luiz, Cidade no Além | André Luiz e Lucius,
+
+Há Dois Mil Anos | Emmanuel, Cinquenta Anos Depois | Emmanuel, Renúncia | Emmanuel, Paulo e Estêvão | Emmanuel,
 
 Memórias de um Suicida | Yvonne Pereira, Nas Telas do Infinito | Yvonne Pereira, Amor e Ódio | Yvonne Pereira, A Tragédia de Santa Maria | Yvonne Pereira, Ressurreição e Vida | Yvonne Pereira,
 Nas Voragens do Pecado | Yvonne Pereira, O Cavaleiro de Numiers | Yvonne Pereira, O Drama da Bretanha | Yvonne Pereira, Dramas da Obsessão | Yvonne Pereira, Devassando o Invisível | Yvonne Pereira,
@@ -187,5 +189,5 @@ Ismael Gomes Braga, Haroldo Dutra Dias, Léon Denis, Gabriel Delanne, Camille Fl
 Alexandre Aksakof, Maria João de Deus, Fabiano de Cristo, Espírito de Verdade, Aura Celeste, Anjo Ismael, Hippolyte Rivail, Luiz Sérgio,
 
 Centro espírita, Passe, Reencarnação, Perispírito, Médium, Psicografia, Evangelho no lar, Água fluidificada,
-Umbral, Caridade, Livre-arbítrio, Lei de causa e efeito, Mesas girantes, Uberaba, Pedro Leopoldo, Federação Espírita Brasileira`) },
+Umbral, Caridade, Livre-arbítrio, Lei de causa e efeito, Mesas girantes, Uberaba, Pedro Leopoldo, Federação Espírita Brasileira`)] },
 ];
