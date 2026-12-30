@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atualizar Charadas</title>
+<style>body{margin:0;height:100dvh;display:grid;place-items:center;background:#fff;color:#111214;font:600 20px -apple-system,system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}</style>
+</head>
+<body>
+<p id="msg">Atualizando…</p>
+<script type="module">
+// Apaga a cópia guardada do app e baixa tudo de novo. Palavras já usadas e opções são mantidas.
+try {
+  const sw = await (await fetch('sw.js', { cache: 'reload' })).text();
+  const files = [...sw.slice(sw.indexOf('FILES'), sw.indexOf('];')).matchAll(/'([^']+)'/g)].map(m => m[1]);
+  for (const r of await navigator.serviceWorker?.getRegistrations() ?? []) if (r.scope === new URL('./', location).href) await r.unregister();
+  for (const k of await caches.keys()) if (k.startsWith('charadas-')) await caches.delete(k);
+  await Promise.all(files.map(f => fetch(f, { cache: 'reload' })));
+  location.replace('./');
+} catch {
+  document.getElementById('msg').textContent = 'Não consegui atualizar. Confira a internet e recarregue esta página.';
+}
+</script>
+</body>
+</html>
