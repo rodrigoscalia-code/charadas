@@ -95,8 +95,38 @@ const shots = process.env.SHOTS;
 
   };
 
-  await Promise.all([comSensor(), comBotoes()]);
+  // Todas as palavras cabem, inclusive em iPhone pequeno
+  const palavrasCabem = async () => {
+    const p = await (await browser.newContext({ viewport: { width: 667, height: 375 } })).newPage();
+    await p.goto(url);
+    const bad = await p.evaluate(async () => {
+      const { categories } = await import('/js/words.js');
+      document.getElementById('home').hidden = true;
+      const stage = document.getElementById('stage'), box = document.getElementById('wordbox'), word = document.getElementById('word');
+      stage.hidden = false; stage.dataset.view = 'play';
+      const out = [];
+      for (const c of categories) for (const w of c.words) {
+        word.textContent = w; word.style.fontSize = '50px';
+        if (word.scrollWidth > box.clientWidth || word.offsetHeight > box.clientHeight) out.push(w);
+      }
+      return out;
+    });
+    assert.deepEqual(bad, []);
+  };
+
+  await Promise.all([comSensor(), comBotoes(), palavrasCabem()]);
+
+  // Sem internet: com o servidor desligado, o app abre e joga
+  const off = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+  off.setDefaultTimeout(5000);
+  await off.goto(url);
+  await off.evaluate(() => new Promise(r => navigator.serviceWorker.controller ? r() : navigator.serviceWorker.addEventListener('controllerchange', r)));
+  server.close(); server.closeAllConnections();
+  await off.reload();
+  assert.equal(await off.locator('.card').count(), 12);
+  await off.locator('.card').last().click();
+  await off.getByText('Coloque o celular na testa').waitFor();
   assert.deepEqual(errors, []);
-  await browser.close(); server.close();
+  await browser.close();
   console.log('e2e ok');
 })().catch(e => { console.error(e); process.exit(1); });

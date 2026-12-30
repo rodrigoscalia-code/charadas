@@ -253,3 +253,4 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 
 renderHome();
 layout();
+navigator.serviceWorker?.register('sw.js').catch(() => {});
