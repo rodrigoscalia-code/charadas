@@ -95,6 +95,25 @@ const shots = process.env.SHOTS;
 
   };
 
+  // Espiritismo: a dica aparece no jogo e no resultado
+  const dicas = async () => {
+    const p = await open();
+    await p.evaluate(async () => {
+      const { categories } = await import('/js/words.js');
+      const words = categories.find(c => c.id === 'espiritismo').words;
+      localStorage.setItem('charadas.used.espiritismo', JSON.stringify(words.filter(w => !w.startsWith('1857'))));
+    });
+    await p.locator('.card').last().click();
+    await tilt(p, ...FOREHEAD); await p.clock.runFor(900); await tilt(p, ...FOREHEAD);
+    await p.clock.runFor(3100);
+    assert.equal(await p.locator('#word').innerText(), '1857');
+    assert.equal(await p.locator('#hint').innerText(), 'O Livro dos Espíritos');
+    await shot(p, '10-dica');
+    await p.clock.runFor(61000);
+    assert.match(await p.locator('#list li').first().innerText(), /1857\s+O Livro dos Espíritos/);
+    await shot(p, '11-dica-resultado');
+  };
+
   // Início: as 12 categorias aparecem sem rolar, e o som liga e desliga
   const inicio = async () => {
     for (const [width, height] of [[390, 844], [375, 667], [430, 932]]) {
@@ -116,20 +135,22 @@ const shots = process.env.SHOTS;
     await p.goto(url);
     const bad = await p.evaluate(async () => {
       const { categories } = await import('/js/words.js');
+      const { parseCard } = await import('/js/card.js');
       document.getElementById('home').hidden = true;
-      const stage = document.getElementById('stage'), box = document.getElementById('wordbox'), word = document.getElementById('word');
+      const stage = document.getElementById('stage'), box = document.getElementById('wordbox'), word = document.getElementById('word'), hint = document.getElementById('hint');
       stage.hidden = false; stage.dataset.view = 'play';
       const out = [];
       for (const c of categories) for (const w of c.words) {
-        word.textContent = w; word.style.fontSize = '50px';
-        if (word.scrollWidth > box.clientWidth || word.offsetHeight > box.clientHeight) out.push(w);
+        const card = parseCard(w);
+        word.textContent = card.word; hint.textContent = card.hint; word.style.fontSize = '50px';
+        if (word.scrollWidth > box.clientWidth || word.offsetHeight + hint.offsetHeight > box.clientHeight) out.push(w);
       }
       return out;
     });
     assert.deepEqual(bad, []);
   };
 
-  await Promise.all([comSensor(), comBotoes(), inicio(), palavrasCabem()]);
+  await Promise.all([comSensor(), comBotoes(), dicas(), inicio(), palavrasCabem()]);
 
   // Sem internet: com o servidor desligado, o app abre e joga
   const off = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();

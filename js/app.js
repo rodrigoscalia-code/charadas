@@ -1,4 +1,5 @@
 import { categories } from './words.js';
+import { parseCard } from './card.js';
 import { createDeck, parseUsed } from './deck.js';
 import { createRound } from './round.js';
 import { upVector, isOnForehead, contentAngle, createTiltDetector } from './tilt.js';
@@ -38,10 +39,10 @@ function layout() {
   if (view === 'play') fitWord();
 }
 function fitWord() {
-  const box = $('wordbox'), word = $('word');
+  const box = $('wordbox'), word = $('word'), hint = $('hint');
   let size = Math.min(170, box.clientHeight);
   do { word.style.fontSize = size + 'px'; size -= 4; }
-  while (size > 20 && (word.scrollWidth > box.clientWidth || word.offsetHeight > box.clientHeight));
+  while (size > 20 && (word.scrollWidth > box.clientWidth || word.offsetHeight + hint.offsetHeight > box.clientHeight));
 }
 function renderHome() {
   $('sound').innerHTML = icon(soundOn ? 'speaker-high' : 'speaker-slash');
@@ -60,9 +61,16 @@ function renderResult() {
   $('scorelabel').textContent = round.score === 1 ? 'acerto' : 'acertos';
   const labels = { correct: 'Acertou', pass: 'Passou', timeout: 'Tempo acabou' };
   $('list').replaceChildren(...round.results.map(({ word, status }) => {
-    const li = document.createElement('li'), small = document.createElement('small');
+    const li = document.createElement('li'), name = document.createElement('div'), small = document.createElement('small');
+    const card = parseCard(word);
     li.className = status;
-    li.append(word, small);
+    name.append(card.word);
+    if (card.hint) {
+      const hint = document.createElement('p');
+      hint.textContent = card.hint;
+      name.append(hint);
+    }
+    li.append(name, small);
     small.textContent = labels[status];
     return li;
   }));
@@ -70,7 +78,9 @@ function renderResult() {
 function renderWord() {
   delete document.body.dataset.color;
   $('verdict').textContent = '';
-  $('word').textContent = round.current;
+  const card = parseCard(round.current);
+  $('word').textContent = card.word;
+  $('hint').textContent = card.hint;
   renderTime();
   fitWord();
 }

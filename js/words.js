@@ -155,17 +155,37 @@ Kangaskhan, Horsea, Goldeen, Staryu, Starmie, Mr. Mime, Scyther, Jynx, Electabuz
 Tauros, Jolteon, Flareon, Porygon, Aerodactyl, Articuno, Zapdos, Moltres, Dratini, Chikorita,
 Cyndaquil, Totodile, Umbreon, Espeon, Lugia, Ho-Oh, Rayquaza, Gardevoir, Greninja, Mimikyu`) },
 
+  // "palavra | dica": a dica aparece pequena, para quem está ajudando.
   { id: 'espiritismo', name: 'Espiritismo', icon: 'bird', words: list(`
-Allan Kardec, Chico Xavier, Reencarnação, Passe, Perispírito, Médium, Espírito, Desencarnar, Encarnação, O Livro dos Espíritos,
-O Livro dos Médiuns, O Evangelho Segundo o Espiritismo, O Céu e o Inferno, A Gênese, Obras Póstumas, Revista Espírita, Nosso Lar, André Luiz, Emmanuel, Bezerra de Menezes,
-Divaldo Franco, Joanna de Ângelis, Eurípedes Barsanulfo, Meimei, Irmão X, Yvonne do Amaral Pereira, Léon Denis, Gabriel Delanne, Camille Flammarion, Amélie Boudet,
-Irmãs Fox, Mesas girantes, Hippolyte Rivail, Zilda Gama, Cairbar Schutel, Anália Franco, José Raul Teixeira, Waldo Vieira, Herculano Pires, Auta de Souza,
-Maria Dolores, Scheilla, Doutor Fritz, Uberaba, Pedro Leopoldo, Federação Espírita Brasileira, Centro espírita, Casa espírita, Lyon, Paris,
-Umbral, Colônia espiritual, Plano espiritual, Erraticidade, Mundo de regeneração, Mundo de provas e expiações, Mundos felizes, Pluralidade dos mundos, Pluralidade das existências, Lei de causa e efeito,
-Livre-arbítrio, Lei do progresso, Lei de amor, Expiação, Provação, Missão, Resgate, Afinidade, Sintonia, Vibração,
-Caridade, Fora da caridade não há salvação, Reforma íntima, Perdão, Prece, Fé raciocinada, Evangelho no lar, Humildade, Paciência, Gratidão,
-Água fluidificada, Fluido vital, Fluido cósmico universal, Magnetismo, Ectoplasma, Aura, Desdobramento, Sonho, Transe, Materialização,
-Psicografia, Psicofonia, Vidência, Clariaudiência, Intuição, Inspiração, Mediunidade de cura, Pintura mediúnica, Carta psicografada, Sessão mediúnica,
-Obsessão, Obsessor, Desobsessão, Espírito protetor, Anjo da guarda, Mentor espiritual, Espírito de Verdade, Espíritos superiores, Espírito brincalhão, Alma gêmea,
-Vidas passadas, Lembrança de vida passada, Esquecimento do passado, Planejamento reencarnatório, Família espiritual, Cordão de prata, Vida após a morte, Palestra espírita, Evangelização infantil, Parnaso de Além-Túmulo`) },
+O Livro dos Espíritos | Allan Kardec, O Livro dos Médiuns | Allan Kardec, O Evangelho Segundo o Espiritismo | Allan Kardec, O Céu e o Inferno | Allan Kardec, A Gênese | Allan Kardec,
+Obras Póstumas | Allan Kardec, Revista Espírita | Allan Kardec, O que é o Espiritismo | Allan Kardec, Viagem Espírita em 1862 | Allan Kardec, O Espiritismo em sua Expressão Mais Simples | Allan Kardec,
+
+1857 | O Livro dos Espíritos, 1858 | Revista Espírita, 1859 | O que é o Espiritismo, 1861 | O Livro dos Médiuns, 1864 | O Evangelho Segundo o Espiritismo, 1865 | O Céu e o Inferno,
+1868 | A Gênese, 1890 | Obras Póstumas, 1804 | Nascimento de Kardec, 1869 | Desencarne de Kardec, 18 de abril | Lançamento de O Livro dos Espíritos, 1944 | Nosso Lar,
+
+Nosso Lar | André Luiz, Os Mensageiros | André Luiz, Missionários da Luz | André Luiz, Obreiros da Vida Eterna | André Luiz, No Mundo Maior | André Luiz,
+Libertação | André Luiz, Entre a Terra e o Céu | André Luiz, Nos Domínios da Mediunidade | André Luiz, Ação e Reação | André Luiz, Evolução em Dois Mundos | André Luiz,
+Mecanismos da Mediunidade | André Luiz, Sexo e Destino | André Luiz, E a Vida Continua... | André Luiz, Agenda Cristã | André Luiz, Conduta Espírita | André Luiz,
+Desobsessão | André Luiz, Sinal Verde | André Luiz, Opinião Espírita | Emmanuel e André Luiz, Estude e Viva | Emmanuel e André Luiz, Sol nas Almas | André Luiz,
+Respostas da Vida | André Luiz, Busca e Acharás | Emmanuel e André Luiz, Endereços da Paz | André Luiz, Apostilas da Vida | André Luiz, Cidade no Além | André Luiz e Lucius,
+
+Memórias de um Suicida | Yvonne Pereira, Nas Telas do Infinito | Yvonne Pereira, Amor e Ódio | Yvonne Pereira, A Tragédia de Santa Maria | Yvonne Pereira, Ressurreição e Vida | Yvonne Pereira,
+Nas Voragens do Pecado | Yvonne Pereira, O Cavaleiro de Numiers | Yvonne Pereira, O Drama da Bretanha | Yvonne Pereira, Dramas da Obsessão | Yvonne Pereira, Devassando o Invisível | Yvonne Pereira,
+Recordações da Mediunidade | Yvonne Pereira, Sublimação | Yvonne Pereira, A Família Espírita | Yvonne Pereira, À Luz do Consolador | Yvonne Pereira, Cânticos do Coração | Yvonne Pereira,
+Contos Amigos | Yvonne Pereira, Evangelho aos Simples | Yvonne Pereira, As Três Revelações | Yvonne Pereira,
+
+O Mundo que Eu Encontrei | Luiz Sérgio, Ninguém Está Sozinho | Luiz Sérgio, Driblando a Dor | Luiz Sérgio, Consciência | Luiz Sérgio, Mãos Estendidas | Luiz Sérgio,
+Lírios Colhidos | Luiz Sérgio, Cascata de Luz | Luiz Sérgio, Amigo e Mestre | Luiz Sérgio, Cabana de Sonhos | Luiz Sérgio, Chama Eterna | Luiz Sérgio,
+Dois Mundos Tão Meus | Luiz Sérgio, Deixe-me Viver | Luiz Sérgio, Eu Te Busco | Luiz Sérgio, Mais Além do Meu Olhar | Luiz Sérgio, Na Hora do Adeus | Luiz Sérgio,
+Rios de Oração | Luiz Sérgio, Universo de Amor | Luiz Sérgio,
+
+Allan Kardec, Chico Xavier, Bezerra de Menezes, Auta de Souza, Eurípedes Barsanulfo, André Luiz, Emmanuel, Joanna de Ângelis, Divaldo Franco, Meimei,
+Scheilla, Irmão X, Humberto de Campos, Maria Dolores, Cairbar Schutel, Anália Franco, Batuíra, Bittencourt Sampaio, Jerônimo Mendonça, Yvonne do Amaral Pereira,
+Zilda Gama, Waldo Vieira, Raul Teixeira, Herculano Pires, Deolindo Amorim, Leopoldo Machado, Teles de Menezes, Elias da Silva, José Petitinga, Manoel Philomeno de Miranda,
+Jésus Gonçalves, Fred Figner, Leocádio Correia, Zé Arigó, Doutor Fritz, Peixotinho, Guillon Ribeiro, Corina Novelino, Carlos Torres Pastorino, Cornélio Pires,
+Ismael Gomes Braga, Haroldo Dutra Dias, Léon Denis, Gabriel Delanne, Camille Flammarion, Ernesto Bozzano, William Crookes, Amélie Boudet, Irmãs Fox, Daniel Dunglas Home,
+Alexandre Aksakof, Maria João de Deus, Fabiano de Cristo, Espírito de Verdade, Aura Celeste, Anjo Ismael, Hippolyte Rivail, Luiz Sérgio,
+
+Centro espírita, Passe, Reencarnação, Perispírito, Médium, Psicografia, Evangelho no lar, Água fluidificada,
+Umbral, Caridade, Livre-arbítrio, Lei de causa e efeito, Mesas girantes, Uberaba, Pedro Leopoldo, Federação Espírita Brasileira`) },
 ];

@@ -36,8 +36,10 @@ h2 { font-size: 30px; line-height: 1.15; text-wrap: balance; }
 #count { font-size: 180px; font-weight: 800; }
 #play { padding: 0; }
 #time { position: absolute; top: 24px; font-size: 26px; font-weight: 700; color: var(--soft); font-variant-numeric: tabular-nums; }
-#wordbox { position: absolute; inset: 64px 60px; display: flex; align-items: center; justify-content: center; }
+#wordbox { position: absolute; inset: 64px 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 #word { font-weight: 800; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+#hint { font-size: 26px; font-weight: 500; line-height: 1.2; color: var(--soft); }
+#hint:not(:empty) { padding-top: 10px; }
 #verdict { position: absolute; bottom: 22px; font-size: 26px; font-weight: 700; }
 #answers { display: none; position: absolute; bottom: calc(env(safe-area-inset-bottom) + 28px); }
 #stage.manual #answers { display: flex; }
@@ -45,7 +47,7 @@ h2 { font-size: 30px; line-height: 1.15; text-wrap: balance; }
 #stage.manual #verdict { bottom: 110px; }
 body[data-color=correct] #stage { background: #177A45; }
 body[data-color=pass] #stage { background: #C73A32; }
-body[data-color] #play, body[data-color] #time { color: #fff; }
+body[data-color] #play, body[data-color] #time, body[data-color] #hint { color: #fff; }
 body[data-color] #answers { visibility: hidden; }
 
 .row { display: flex; gap: 10px; justify-content: center; }
@@ -58,6 +60,7 @@ body[data-color] #answers { visibility: hidden; }
 #score { font-size: 120px; font-weight: 800; line-height: 1.1; }
 #list { list-style: none; margin: 28px 0 0; padding: 0; text-align: left; }
 #list li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 2px; border-top: 1px solid var(--line); font-size: 19px; font-weight: 600; }
+#list p { color: var(--soft); font-size: 15px; font-weight: 500; }
 #list small { font-size: 15px; font-weight: 600; white-space: nowrap; }
 .correct { color: #177A45; } .pass { color: #B9332C; } .timeout { color: var(--soft); }
 footer { position: fixed; left: 0; right: 0; bottom: 0; padding: 14px 20px calc(env(safe-area-inset-bottom) + 18px); background: var(--bg); }
