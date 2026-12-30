@@ -1,7 +1,7 @@
 const list = text => text.trim().split(/\s*,\s*/);
 
 export const categories = [
-  { id: 'animais', name: 'Animais', icon: '🦁', tone: '#FCE8C8', words: list(`
+  { id: 'animais', name: 'Animais', icon: 'paw-print', words: list(`
 Canguru, Elefante, Girafa, Pinguim, Tartaruga, Macaco, Jacaré, Borboleta, Tubarão, Coruja,
 Cavalo, Polvo, Leão, Papagaio, Cachorro, Gato, Bicho-preguiça, Golfinho, Formiga, Galinha,
 Cobra, Urso-polar, Coelho, Sapo, Tigre, Zebra, Hipopótamo, Rinoceronte, Camelo, Lobo,
@@ -15,7 +15,7 @@ Libélula, Vaga-lume, Louva-a-deus, Besouro, Lagarta, Minhoca, Caracol, Lagartix
 Gorila, Chimpanzé, Orangotango, Coala, Panda, Ornitorrinco, Suricato, Hiena, Guepardo, Pantera,
 Lhama, Alpaca, Búfalo, Alce, Rena, Javali, Guaxinim, Quati, Mico-leão-dourado, Centopeia`) },
 
-  { id: 'filmes-e-series', name: 'Filmes e Séries', icon: '🎬', tone: '#D6E6F5', words: list(`
+  { id: 'filmes-e-series', name: 'Filmes e Séries', icon: 'film-slate', words: list(`
 Titanic, Avatar, O Rei Leão, Frozen, Toy Story, Procurando Nemo, Shrek, Os Incríveis, Up: Altas Aventuras, Divertida Mente,
 Moana, Encanto, Viva: A Vida é uma Festa, Ratatouille, Wall-E, Monstros S.A., Carros, A Bela e a Fera, A Pequena Sereia, Aladdin,
 Branca de Neve, Cinderela, A Bela Adormecida, Rapunzel, Mulan, Pocahontas, Peter Pan, Pinóquio, Dumbo, Bambi,
@@ -29,7 +29,7 @@ O Mágico de Oz, Mary Poppins, A Noviça Rebelde, Grease, Dirty Dancing, Ghost, 
 Jogos Vorazes, Crepúsculo, As Crônicas de Nárnia, Wicked, O Auto da Compadecida, Central do Brasil, Minha Mãe é uma Peça, Lisbela e o Prisioneiro, Friends, Stranger Things,
 Os Simpsons, Chaves, Chapolin, A Grande Família, Sítio do Picapau Amarelo, Castelo Rá-Tim-Bum, Bob Esponja, Scooby-Doo, Wandinha, La Casa de Papel`) },
 
-  { id: 'comidas', name: 'Comidas', icon: '🍕', tone: '#FBDCCB', words: list(`
+  { id: 'comidas', name: 'Comidas', icon: 'pizza', words: list(`
 Pizza, Hambúrguer, Feijoada, Brigadeiro, Pão de queijo, Coxinha, Pastel, Lasanha, Macarrão, Arroz,
 Feijão, Churrasco, Batata frita, Purê de batata, Estrogonofe, Moqueca, Acarajé, Vatapá, Tapioca, Cuscuz,
 Farofa, Vinagrete, Polenta, Nhoque, Risoto, Sushi, Temaki, Yakisoba, Taco, Burrito,
@@ -43,7 +43,7 @@ Salsicha, Bacon, Bife, Picanha, Costela, Frango assado, Bacalhau, Salmão, Camar
 Ovo frito, Omelete, Salada, Alface, Tomate, Cenoura, Brócolis, Mandioca, Banana, Abacaxi,
 Melancia, Manga, Morango, Uva, Jabuticaba, Caju, Abacate, Coco, Rabanada, Panetone`) },
 
-  { id: 'profissoes', name: 'Profissões', icon: '👩‍🚒', tone: '#D3EBE6', words: list(`
+  { id: 'profissoes', name: 'Profissões', icon: 'briefcase', words: list(`
 Médico, Professor, Bombeiro, Policial, Dentista, Enfermeiro, Veterinário, Advogado, Juiz, Engenheiro,
 Arquiteto, Pedreiro, Pintor, Eletricista, Encanador, Marceneiro, Mecânico, Motorista, Taxista, Caminhoneiro,
 Piloto de avião, Comissário de bordo, Maquinista, Marinheiro, Astronauta, Cientista, Astrônomo, Químico, Biólogo, Farmacêutico,
@@ -57,7 +57,7 @@ Mágico, Malabarista, Dublador, Cineasta, Fotógrafo, Jornalista, Radialista, Es
 Bibliotecário, Historiador, Arqueólogo, Geógrafo, Meteorologista, Programador, Designer, Youtuber, Jogador de futebol, Árbitro,
 Personal trainer, Nadador, Boxeador, Piloto de corrida, Guia turístico, Corretor de imóveis, Leiloeiro, Babá, Político, Diplomata`) },
 
-  { id: 'famosos', name: 'Famosos', icon: '⭐️', tone: '#FAEFB9', words: list(`
+  { id: 'famosos', name: 'Famosos', icon: 'star', words: list(`
 Pelé, Neymar, Ayrton Senna, Xuxa, Silvio Santos, Anitta, Ivete Sangalo, Roberto Carlos, Faustão, Hebe Camargo,
 Gugu Liberato, Luciano Huck, Angélica, Ana Maria Braga, Fátima Bernardes, William Bonner, Ratinho, Tatá Werneck, Paulo Gustavo, Fábio Porchat,
 Marcelo Adnet, Whindersson Nunes, Felipe Neto, Virginia Fonseca, Gisele Bündchen, Rodrigo Santoro, Wagner Moura, Fernanda Montenegro, Fernanda Torres, Lázaro Ramos,
@@ -71,7 +71,7 @@ Michael Jackson, Madonna, Beyoncé, Lady Gaga, Taylor Swift, Shakira, Rihanna, E
 Bob Marley, Mozart, Beethoven, Leonardo DiCaprio, Tom Cruise, Brad Pitt, Angelina Jolie, Will Smith, Tom Hanks, Marilyn Monroe,
 Charlie Chaplin, Walt Disney, Albert Einstein, Leonardo da Vinci, Frida Kahlo, William Shakespeare, Cleópatra, Napoleão, Rainha Elizabeth, Princesa Diana`) },
 
-  { id: 'objetos', name: 'Objetos', icon: '🔑', tone: '#E3E5EC', words: list(`
+  { id: 'objetos', name: 'Objetos', icon: 'key', words: list(`
 Guarda-chuva, Tesoura, Relógio, Óculos, Chave, Celular, Televisão, Controle remoto, Geladeira, Fogão,
 Micro-ondas, Liquidificador, Batedeira, Torradeira, Panela de pressão, Frigideira, Garfo, Colher, Faca, Prato,
 Copo, Xícara, Garrafa térmica, Saca-rolhas, Abridor de latas, Peneira, Rolo de massa, Escorredor, Tábua de carne, Guardanapo,
@@ -85,7 +85,7 @@ Calculadora, Mochila, Mala, Carteira, Bolsa, Cinto, Boné, Anel, Colar, Brinco,
 Martelo, Prego, Parafuso, Chave de fenda, Furadeira, Serrote, Alicate, Trena, Escada, Lanterna,
 Bicicleta, Patins, Skate, Bola, Pipa, Violão, Piano, Bateria, Dado, Baralho`) },
 
-  { id: 'lugares', name: 'Lugares', icon: '🗺️', tone: '#D5E9F0', words: list(`
+  { id: 'lugares', name: 'Lugares', icon: 'map-pin', words: list(`
 Cristo Redentor, Pão de Açúcar, Copacabana, Maracanã, Cataratas do Iguaçu, Avenida Paulista, Amazônia, Pantanal, Fernando de Noronha, Lençóis Maranhenses,
 Pelourinho, Elevador Lacerda, Brasília, São Paulo, Rio de Janeiro, Salvador, Recife, Olinda, Fortaleza, Manaus,
 Curitiba, Florianópolis, Gramado, Porto Alegre, Belo Horizonte, Ouro Preto, Paraty, Búzios, Porto de Galinhas, Jericoacoara,
@@ -99,7 +99,7 @@ Lua, Praia, Escola, Hospital, Farmácia, Supermercado, Padaria, Shopping, Cinema
 Museu, Biblioteca, Igreja, Zoológico, Aquário, Circo, Parque de diversões, Estádio, Academia, Piscina,
 Aeroporto, Rodoviária, Metrô, Posto de gasolina, Banco, Delegacia, Cemitério, Fazenda, Cachoeira, Elevador`) },
 
-  { id: 'mimica', name: 'Mímica', icon: '🎭', tone: '#F5DDEB', words: list(`
+  { id: 'mimica', name: 'Mímica', icon: 'person-arms-spread', words: list(`
 Escovar os dentes, Dirigir, Nadar, Andar de bicicleta, Pescar, Tomar banho, Dormir, Roncar, Espirrar, Bocejar,
 Chorar, Dar gargalhada, Dançar balé, Sambar, Dançar forró, Tocar violão, Tocar bateria, Tocar piano, Cantar no chuveiro, Reger uma orquestra,
 Jogar futebol, Jogar vôlei, Jogar basquete, Jogar tênis, Jogar boliche, Jogar golfe, Lutar boxe, Lutar caratê, Surfar, Andar de skate,
@@ -113,7 +113,7 @@ Perder o ônibus, Pedir carona, Trocar pneu, Empurrar carro, Abastecer o carro, 
 Subir escada, Escalar montanha, Andar na corda bamba, Fazer malabarismo, Soltar pipa, Estourar balão, Soprar velinhas, Abrir presente, Tropeçar, Escorregar na casca de banana,
 Procurar as chaves, Ficar preso no elevador, Esperar na fila, Pedir em casamento, Jogar o buquê, Andar na lua, Ser um robô, Ser um zumbi, Tirar foto de família, Montar barraca`) },
 
-  { id: 'harry-potter', name: 'Harry Potter', icon: '🪄', tone: '#E6DDF5', words: list(`
+  { id: 'harry-potter', name: 'Harry Potter', icon: 'magic-wand', words: list(`
 Harry Potter, Hermione Granger, Rony Weasley, Dumbledore, Voldemort, Hagrid, Severo Snape, Draco Malfoy, Dobby, Hogwarts,
 Quadribol, Pomo de Ouro, Chapéu Seletor, Capa da Invisibilidade, Edwiges, Dementador, Sirius Black, Beco Diagonal, Expecto Patronum, Grifinória,
 Sonserina, Expresso de Hogwarts, Luna Lovegood, Azkaban, Lufa-Lufa, Corvinal, Minerva McGonagall, Neville Longbottom, Gina Weasley, Fred e Jorge,
@@ -127,7 +127,7 @@ Comensal da Morte, Marca Negra, Horcrux, Pedra Filosofal, Câmara Secreta, Cáli
 Mapa do Maroto, Vira-Tempo, Espelho de Ojesed, Penseira, Poção Polissuco, Nimbus 2000, Balaço, Goles, Coruja, Varinha,
 Hogsmeade, Floresta Proibida, Salão Principal, Sala Precisa, Plataforma 9 ¾, Gringotes, A Toca, Cerveja Amanteigada, Wingardium Leviosa, Expelliarmus`) },
 
-  { id: 'senhor-dos-aneis', name: 'O Senhor dos Anéis', icon: '💍', tone: '#DCEBD6', words: list(`
+  { id: 'senhor-dos-aneis', name: 'O Senhor dos Anéis', icon: 'sword', words: list(`
 Frodo, Gandalf, Aragorn, Legolas, Gimli, Gollum, Sam, Sauron, O Um Anel, Condado,
 Mordor, Hobbit, Elfo, Orc, Galadriel, Saruman, Boromir, Bilbo Bolseiro, Montanha da Perdição, Valfenda,
 Balrog, Barbárvore, Nazgûl, Arwen, Merry, Pippin, Elrond, Faramir, Éowyn, Éomer,
@@ -141,7 +141,7 @@ Lothlórien, Rohan, Edoras, Abismo de Helm, Isengard, Orthanc, Floresta de Fango
 Osgiliath, Portão Negro, Barad-dûr, Cirith Ungol, Pântanos Mortos, Portos Cinzentos, Floresta das Trevas, Montanha Solitária, Númenor, Campos de Pelennor,
 Olho de Sauron, Andúril, Ferroada, Cota de mithril, Lembas, Palantír, Frasco de Galadriel, Trombeta de Gondor, Cajado de Gandalf, Meu precioso`) },
 
-  { id: 'pokemon', name: 'Pokémon', icon: '⚡️', tone: '#FADBD8', words: list(`
+  { id: 'pokemon', name: 'Pokémon', icon: 'lightning', words: list(`
 Pikachu, Charizard, Bulbasaur, Squirtle, Charmander, Eevee, Snorlax, Mewtwo, Gengar, Jigglypuff,
 Psyduck, Magikarp, Gyarados, Meowth, Onix, Lapras, Ditto, Dragonite, Togepi, Lucario,
 Vaporeon, Machamp, Cubone, Mew, Ivysaur, Venusaur, Charmeleon, Wartortle, Blastoise, Caterpie,
@@ -155,7 +155,7 @@ Kangaskhan, Horsea, Goldeen, Staryu, Starmie, Mr. Mime, Scyther, Jynx, Electabuz
 Tauros, Jolteon, Flareon, Porygon, Aerodactyl, Articuno, Zapdos, Moltres, Dratini, Chikorita,
 Cyndaquil, Totodile, Umbreon, Espeon, Lugia, Ho-Oh, Rayquaza, Gardevoir, Greninja, Mimikyu`) },
 
-  { id: 'espiritismo', name: 'Espiritismo', icon: '🕊️', tone: '#E0EAFB', words: list(`
+  { id: 'espiritismo', name: 'Espiritismo', icon: 'bird', words: list(`
 Allan Kardec, Chico Xavier, Reencarnação, Passe, Perispírito, Médium, Espírito, Desencarnar, Encarnação, O Livro dos Espíritos,
 O Livro dos Médiuns, O Evangelho Segundo o Espiritismo, O Céu e o Inferno, A Gênese, Obras Póstumas, Revista Espírita, Nosso Lar, André Luiz, Emmanuel, Bezerra de Menezes,
 Divaldo Franco, Joanna de Ângelis, Eurípedes Barsanulfo, Meimei, Irmão X, Yvonne do Amaral Pereira, Léon Denis, Gabriel Delanne, Camille Flammarion, Amélie Boudet,

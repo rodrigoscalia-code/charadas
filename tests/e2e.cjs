@@ -95,6 +95,21 @@ const shots = process.env.SHOTS;
 
   };
 
+  // Início: as 12 categorias aparecem sem rolar, e o som liga e desliga
+  const inicio = async () => {
+    for (const [width, height] of [[390, 844], [375, 667], [430, 932]]) {
+      const p = await (await browser.newContext({ viewport: { width, height } })).newPage();
+      p.setDefaultTimeout(5000);
+      await p.goto(url);
+      assert.equal(await p.locator('.card svg').count(), 12);
+      assert.ok(await p.evaluate(() => document.documentElement.scrollHeight <= innerHeight), `rola em ${width}x${height}`);
+      assert.ok(await p.evaluate(() => [...document.querySelectorAll('.card')].every(c => c.scrollWidth <= c.clientWidth && c.scrollHeight <= c.clientHeight)));
+      if (width === 375) await shot(p, '9-inicio-pequeno');
+      await p.getByRole('button', { name: 'Desligar som' }).click();
+      await p.getByRole('button', { name: 'Ligar som' }).waitFor();
+    }
+  };
+
   // Todas as palavras cabem, inclusive em iPhone pequeno
   const palavrasCabem = async () => {
     const p = await (await browser.newContext({ viewport: { width: 667, height: 375 } })).newPage();
@@ -114,7 +129,7 @@ const shots = process.env.SHOTS;
     assert.deepEqual(bad, []);
   };
 
-  await Promise.all([comSensor(), comBotoes(), palavrasCabem()]);
+  await Promise.all([comSensor(), comBotoes(), inicio(), palavrasCabem()]);
 
   // Sem internet: com o servidor desligado, o app abre e joga
   const off = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();

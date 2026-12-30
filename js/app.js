@@ -2,6 +2,7 @@ import { categories } from './words.js';
 import { createDeck, parseUsed } from './deck.js';
 import { createRound } from './round.js';
 import { upVector, isOnForehead, contentAngle, createTiltDetector } from './tilt.js';
+import { icon } from './icons.js';
 import { unlockSound, play } from './sound.js';
 
 const $ = id => document.getElementById(id);
@@ -43,11 +44,10 @@ function fitWord() {
   while (size > 20 && (word.scrollWidth > box.clientWidth || word.offsetHeight > box.clientHeight));
 }
 function renderHome() {
-  $('sound').textContent = soundOn ? 'Som ligado' : 'Som desligado';
-  $('sound').setAttribute('aria-pressed', soundOn);
+  $('sound').innerHTML = icon(soundOn ? 'speaker-high' : 'speaker-slash');
+  $('sound').setAttribute('aria-label', soundOn ? 'Desligar som' : 'Ligar som');
   $('times').replaceChildren(...[60, 90, 120].map(s => {
     const b = document.createElement('button');
-    b.className = 'chip';
     b.textContent = s + ' s';
     b.setAttribute('aria-pressed', s === seconds);
     b.onclick = () => { seconds = s; store.set('seconds', s); renderHome(); };
@@ -223,12 +223,11 @@ addEventListener('deviceorientation', e => {
 
 /* ---------- Toques ---------- */
 $('cards').append(...categories.map(c => {
-  const b = document.createElement('button'), icon = document.createElement('span');
+  const b = document.createElement('button'), name = document.createElement('span');
   b.className = 'card';
-  b.style.setProperty('--tone', c.tone);
-  icon.textContent = c.icon;
-  icon.setAttribute('aria-hidden', 'true');
-  b.append(icon, c.name);
+  b.innerHTML = icon(c.icon);
+  name.textContent = c.name;
+  b.append(name);
   b.onclick = () => start(c);
   return b;
 }));
@@ -253,4 +252,8 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) pause
 
 renderHome();
 layout();
+
+// Versão nova baixada: recarrega sozinho, mas só na tela inicial, nunca no meio do jogo.
+const updating = !!navigator.serviceWorker?.controller;
+navigator.serviceWorker?.addEventListener('controllerchange', () => { if (updating && view === 'home') location.reload(); });
 navigator.serviceWorker?.register('sw.js').catch(() => {});
